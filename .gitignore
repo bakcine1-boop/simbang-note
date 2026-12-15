@@ -1,0 +1,8 @@
+# 교인 개인정보가 담길 수 있는 파일은 절대 올리지 않습니다
+*.xlsx
+*.xls
+*.xlsm
+*.csv
+*.json
+*.ics
+.DS_Store
