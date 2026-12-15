@@ -1,0 +1,15 @@
+{
+  "name": "심방 노트",
+  "short_name": "심방 노트",
+  "description": "교인 가정의 대소사와 심방 기록을 정리해 아침마다 오늘 챙길 일을 보여 줍니다.",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f3ec",
+  "theme_color": "#f6f3ec",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

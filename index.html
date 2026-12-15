@@ -24,25 +24,27 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
 <meta name="apple-mobile-web-app-title" content="심방 노트">
 
 <style>
 :root{
-  --bg:#f6f3ec;--card:#fffdf8;--ink:#1f2622;--sub:#6b6f68;--faint:#9a9c95;--line:#e6e0d3;
+  --bg:#f6f3ec;--card:#fffdf8;--ink:#1f2622;--sub:#6b6f68;--faint:#62665f;--line:#e6e0d3;
   --accent:#2f5d50;--accent-soft:#e6efea;--warn:#a2552c;--warn-soft:#f7ebe2;
   --serif:"AppleMyungjo","Nanum Myeongjo","Noto Serif KR","Batang",serif;
   --sans:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;
 }
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5;-webkit-text-size-adjust:100%}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-text-size-adjust:100%}
 button,input,select,textarea{font:inherit;color:inherit}
 a{color:inherit}
 .wrap{max-width:760px;margin:0 auto;padding:20px 18px 120px}
 header.top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:8px 0 18px;border-bottom:1px solid var(--line);margin-bottom:18px}
 .brand{font-family:var(--serif);font-size:15px;letter-spacing:.08em;color:var(--sub)}
+.sync{font-family:var(--sans);font-size:13px;letter-spacing:0;margin-left:8px;font-weight:600}
 .today-big{font-family:var(--serif);font-size:30px;line-height:1.2;margin-top:4px;font-weight:600}
 .nav{display:flex;gap:4px}
-.nav button{border:0;background:none;padding:8px 12px;border-radius:999px;color:var(--sub);cursor:pointer;font-size:15px}
+.nav button{border:0;background:none;padding:10px 14px;min-height:44px;border-radius:999px;color:var(--sub);cursor:pointer;font-size:15px}
 .nav button.on{background:var(--ink);color:#fff}
 @media (max-width:640px){
   .nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(255,253,248,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);justify-content:space-around;padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
@@ -59,24 +61,24 @@ h2.sec small{font-family:var(--sans);font-size:13px;color:var(--faint);font-weig
 .occ .bar{width:4px;align-self:stretch;border-radius:4px;background:var(--c,#888);flex:none}
 .occ .body{flex:1;min-width:0}
 .occ .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--sub)}
-.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;background:color-mix(in srgb,var(--c,#888) 12%,white);color:var(--c,#555);border:1px solid color-mix(in srgb,var(--c,#888) 28%,white);font-weight:600}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;background:#efeee9;background:color-mix(in srgb,var(--c,#888) 12%,white);color:var(--c,#555);border:1px solid #dcd8cc;border:1px solid color-mix(in srgb,var(--c,#888) 28%,white);font-weight:600}
 .occ .ttl{font-size:16px;font-weight:600;margin-top:2px}
 .occ .who{font-weight:600;color:var(--ink)}
 .hint{font-size:13px;color:var(--accent);margin-top:3px}
 .dday{font-size:12px;color:var(--warn);font-weight:700}
-.btn{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 12px;cursor:pointer;font-size:14px;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;gap:4px}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 12px;cursor:pointer;font-size:14px;white-space:nowrap;text-decoration:none;min-height:44px;justify-content:center;display:inline-flex;align-items:center;gap:4px}
 .btn:hover{border-color:#cfc7b6}
 .btn.pri{background:var(--ink);color:#fff;border-color:var(--ink)}
 .btn.acc{background:var(--accent);color:#fff;border-color:var(--accent)}
 .btn.ghost{border-color:transparent;background:none;color:var(--sub)}
 .btn.danger{color:var(--warn)}
-.btn.sm{padding:5px 9px;font-size:13px;border-radius:8px}
+.btn.sm{padding:8px 12px;font-size:14px;border-radius:10px;min-height:44px}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .fab{position:fixed;right:max(18px,calc(50% - 362px));bottom:28px;z-index:21;background:var(--accent);color:#fff;border:0;border-radius:999px;padding:14px 20px;font-size:16px;font-weight:600;box-shadow:0 8px 24px rgba(31,38,34,.22);cursor:pointer}
 .banner{background:var(--warn-soft);border:1px solid #ecd6c6;color:#6d3b1f;border-radius:12px;padding:10px 14px;font-size:14px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:10px}
 .banner.info{background:var(--accent-soft);border-color:#cfe0d7;color:#24473d}
 .ask{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
-.ask input{margin-top:4px;width:18px;height:18px;accent-color:var(--accent)}
+.ask input{margin-top:2px;width:26px;height:26px;flex:none;accent-color:var(--accent)}
 .ask .who{font-weight:600}
 .ask .txt{white-space:pre-wrap}
 .ask .src{font-size:12px;color:var(--faint)}
@@ -95,7 +97,7 @@ h2.sec small{font-family:var(--sans);font-size:13px;color:var(--faint);font-weig
 .cal .d.sel{background:var(--accent-soft)}
 .cal .n{font-size:13px;font-weight:600}
 .cal .d.sun .n{color:#b04a3a}
-.cal .lab{display:block;font-size:11px;line-height:1.3;margin-top:2px;padding:1px 4px;border-radius:4px;background:color-mix(in srgb,var(--c) 13%,white);color:color-mix(in srgb,var(--c) 85%,black);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cal .lab{display:block;font-size:11px;line-height:1.3;margin-top:2px;padding:1px 4px;border-radius:4px;background:#efeee9;background:color-mix(in srgb,var(--c) 13%,white);color:#3a3f3b;color:color-mix(in srgb,var(--c) 85%,black);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cal .on{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--c);opacity:.5}
 .cal .more{font-size:11px;color:var(--faint)}
 @media (max-width:640px){.cal .d{min-height:58px}.cal .lab{font-size:10px;padding:0 2px}}
@@ -107,16 +109,16 @@ h2.sec small{font-family:var(--sans);font-size:13px;color:var(--faint);font-weig
 .sheet h3{font-family:var(--serif);font-size:22px;margin:0 0 4px;font-weight:600}
 .sheet .x{float:right}
 label.f{display:block;font-size:13px;color:var(--sub);margin:12px 0 4px}
-.in,select.in,textarea.in{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.in,select.in,textarea.in{width:100%;padding:11px 12px;min-height:46px;font-size:17px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
 textarea.in{min-height:96px;resize:vertical}
 .evrow,.mrow{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:8px}
 .evrow .g{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
 .evrow .g label{font-size:12px;color:var(--sub)}
-.evrow .g input{width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.evrow .g input{width:100%;padding:10px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:#fff}
 .evrow .top{display:grid;grid-template-columns:130px 1fr;gap:8px}
-.evrow .top select,.evrow .top input{padding:8px;border:1px solid var(--line);border-radius:8px;background:#fff;width:100%}
+.evrow .top select,.evrow .top input{padding:10px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:#fff;width:100%}
 .mrow{display:grid;grid-template-columns:1.2fr 1fr 1.2fr auto;gap:6px;align-items:center}
-.mrow input{padding:8px;border:1px solid var(--line);border-radius:8px;background:#fff;width:100%;min-width:0}
+.mrow input{padding:10px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:#fff;width:100%;min-width:0}
 .kv{display:grid;grid-template-columns:84px 1fr;gap:4px 10px;font-size:15px}
 .kv dt{color:var(--sub)}
 .kv dd{margin:0;white-space:pre-wrap}
@@ -134,7 +136,7 @@ textarea.in{min-height:96px;resize:vertical}
 <div class="wrap">
   <header class="top">
     <div>
-      <div class="brand">심방 노트</div>
+      <div class="brand">심방 노트 <span id="syncSlot"></span></div>
       <div class="today-big" id="todayBig"></div>
     </div>
     <nav class="nav" id="nav">
@@ -153,20 +155,27 @@ textarea.in{min-height:96px;resize:vertical}
 <input type="file" id="xlsxFile" accept=".xlsx,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
 
 <script>
+// 화면이 멈추지 않도록, 예기치 못한 오류는 화면 위쪽에 보여 줍니다.
+window.__errs=[];
+function __showErr(m){window.__errs.push(m);var b=document.getElementById('errBox');if(!b){b=document.createElement('div');b.id='errBox';b.style.cssText='position:fixed;left:10px;right:10px;top:10px;z-index:99;background:#fff4ec;border:1px solid #e0b89a;color:#6d3b1f;padding:10px 12px;border-radius:10px;font:14px/1.5 sans-serif';document.body?document.body.appendChild(b):document.addEventListener('DOMContentLoaded',function(){document.body.appendChild(b)})}b.textContent='문제가 생겼습니다. 화면을 새로 고쳐 주세요. ('+m+')'}
+window.addEventListener('error',function(e){__showErr((e.message||'오류')+(e.lineno?' @'+e.lineno:''))});
+window.addEventListener('unhandledrejection',function(e){var r=e.reason;__showErr(r&&r.message?r.message:String(r))});
+</script>
+<script>
 'use strict';
 /* ---------- 기본 설정 ---------- */
 const KEY='simbang-note.v1';
 const TYPES={
   family:{label:'가족 방문',color:'#2f5d50'},
   korea:{label:'한국 방문',color:'#3b5b8a'},
-  travel:{label:'여행·출타',color:'#5f7186'},
+  travel:{label:'여행·출타',color:'#52637a'},
   hospital:{label:'병원·수술',color:'#a2552c'},
-  birthday:{label:'생일',color:'#9a7a3a',yearly:true},
+  birthday:{label:'생일',color:'#7a5f26',yearly:true},
   anniv:{label:'결혼기념일',color:'#8a5a7a',yearly:true},
   memorial:{label:'추모일',color:'#5b5b5b',yearly:true},
-  school:{label:'졸업·입학',color:'#677a35'},
-  move:{label:'이사',color:'#7a6650'},
-  etc:{label:'기타',color:'#787878'}
+  school:{label:'졸업·입학',color:'#56682a'},
+  move:{label:'이사',color:'#6a5642'},
+  etc:{label:'기타',color:'#626262'}
 };
 const PHASE={korea:['출국','귀국'],family:['도착','떠남'],travel:['출발','돌아옴'],hospital:['입원·시작','퇴원·마침'],move:['이사','이사 마침']};
 const HINT={
@@ -202,10 +211,72 @@ function fmtMd(md){return md?`${md[2]?md[2]+'년 ':''}${md[0]}월 ${md[1]}일`:'
 
 /* ---------- 저장 ---------- */
 const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4);
-let DB=load();
+const REMOTE=!!(window.google&&google.script&&google.script.run);
+const SYNC={state:REMOTE?'loading':'local',rev:null,busy:false,again:false,info:null,lastPull:0};
+let DB=REMOTE?loadCache():load();
+function loadCache(){try{const r=localStorage.getItem(KEY+'.remote');if(r){const d=JSON.parse(r);d.households||=[];d.visits||=[];d.events||=[];return d}}catch(e){}return {households:[],visits:[],events:[]}}
+function store(){try{localStorage.setItem(REMOTE?KEY+'.remote':KEY,JSON.stringify(DB))}catch(e){}}
 function load(){try{const r=localStorage.getItem(KEY);if(r){const d=JSON.parse(r);d.households||=[];d.visits||=[];d.events||=[];return d}}catch(e){}return seed()}
-function save(){DB.changed=true;localStorage.setItem(KEY,JSON.stringify(DB))}
-function saveQuiet(){localStorage.setItem(KEY,JSON.stringify(DB))}
+function save(){DB.changed=true;if(REMOTE)DB.pending=true;store();if(REMOTE)schedulePush()}
+function saveQuiet(){store()}
+/* ---------- 구글 시트 동기화 ---------- */
+function errText(e){let s='';try{s=String((e&&(e.message||e.name))||e||'')}catch(_){}if(!s)s='알 수 없음('+typeof e+')';return s.slice(0,160)}
+function gs(fn,...args){return new Promise((res,rej)=>google.script.run.withSuccessHandler(res).withFailureHandler(rej)[fn](...args))}
+let pushTimer=null,calTimer=null;
+function schedulePush(){clearTimeout(pushTimer);setSync('saving');pushTimer=setTimeout(push,600)}
+async function push(){
+  if(!REMOTE)return;
+  if(SYNC.busy){SYNC.again=true;return}
+  if(!DB.pending){setSync('saved');return}
+  SYNC.busy=true;
+  let r;
+  try{r=await gs('saveData',{baseRev:SYNC.rev,sheets:toRows()})}catch(e){SYNC.busy=false;SYNC.err=errText(e);setSync('offline');return}
+  try{
+    if(r&&r.conflict){SYNC.busy=false;await pull();return}
+    SYNC.rev=r.rev;DB.baseRev=r.rev;DB.pending=false;store();setSync('saved');
+    if(SYNC.info&&SYNC.info.settings&&SYNC.info.settings.cal){clearTimeout(calTimer);calTimer=setTimeout(()=>gs('syncCalendar').catch(()=>{}),15000)}
+  }catch(e){__showErr&&__showErr(e.message||String(e))}
+  SYNC.busy=false;if(SYNC.again){SYNC.again=false;push()}
+}
+async function pull(){
+  if(!REMOTE)return;
+  let res;
+  try{res=await gs('getData')}catch(e){SYNC.err=errText(e);setSync('offline');return}
+  SYNC.err='';
+  SYNC.lastPull=Date.now();
+  try{SYNC.info=res;
+    const parsed=parseSheets(n=>(res.sheets[n]||[]).map(o=>{const r={...o,__rowNum__:o._row};delete r._row;return r})).data;
+    if(DB.pending&&DB.baseRev!=null&&DB.baseRev===res.rev){SYNC.rev=res.rev;render();push();return}
+    if(DB.pending&&DB.households.length){
+      try{localStorage.setItem(KEY+'.보관-'+Date.now(),JSON.stringify(DB))}catch(e){}
+      const both=confirm('이 기기에서 아직 시트에 못 올린 기록이 있는데, 그사이 다른 기기나 시트에서도 내용이 바뀌었습니다.\n\n[확인] 양쪽 내용을 합칩니다 (권장 · 아무것도 지워지지 않음)\n[취소] 시트 내용만 따릅니다 (이 기기 기록은 이 기기에 따로 보관)');
+      if(both){DB={...mergeDB(parsed,DB),baseRev:res.rev,pending:true};SYNC.rev=res.rev;store();render();push();toast('양쪽 내용을 합쳤습니다');return}
+    }
+    DB={...parsed,baseRev:res.rev,pending:false};SYNC.rev=res.rev;store();setSync('saved');render();
+  }catch(e){__showErr&&__showErr(e.message||String(e))}
+}
+function mergeDB(R,Lc){
+  const out={households:R.households.map(h=>({...h,members:[...(h.members||[])]})),visits:[...R.visits],events:[...R.events]};
+  const byName={},idMap={};out.households.forEach(h=>byName[h.name]=h);
+  Lc.households.forEach(h=>{let m=byName[h.name];if(!m){m={...h,members:[...(h.members||[])]};out.households.push(m);byName[h.name]=m}
+    else{(h.members||[]).forEach(x=>{if(!m.members.some(y=>y.name===x.name))m.members.push(x)});['phone','address','prayer','note','group','wedding'].forEach(k=>{if(!m[k]&&h[k])m[k]=h[k]})}
+    idMap[h.id]=m.id});
+  const nm=id=>(out.households.find(h=>h.id===id)||{}).name;
+  const ek=e=>[nm(e.hid),e.type,e.title,e.start,e.end||'',e.yearly?1:0].join('|'),vk=v=>[nm(v.hid),v.date,v.story].join('|');
+  const es=new Set(out.events.map(ek)),vs=new Set(out.visits.map(vk));
+  Lc.events.forEach(e=>{const x={...e,hid:idMap[e.hid]};if(x.hid&&!es.has(ek(x))){out.events.push(x);es.add(ek(x))}});
+  Lc.visits.forEach(v=>{const x={...v,hid:idMap[v.hid]};if(!x.hid)return;const k=vk(x);
+    if(!vs.has(k)){out.visits.push(x);vs.add(k)}else{const y=out.visits.find(z=>vk(z)===k);if(x.askDone)y.askDone=true;['ask','prayer'].forEach(f=>{if(x[f]&&!y[f])y[f]=x[f]})}});
+  return out;
+}
+function setSync(s){const was=SYNC.state;SYNC.state=s;const el=$('#syncSlot');if(el)el.innerHTML=syncHTML();if((was==='offline')!==(s==='offline')&&VIEW==='home'&&!$('#modal').classList.contains('on'))render()}
+function syncHTML(){if(!REMOTE)return '';const m={loading:['불러오는 중…','var(--sub)'],saving:['저장 중…','var(--sub)'],saved:['구글 시트에 저장됨','var(--accent)'],offline:['연결 안 됨 · 이 기기에 보관 중','var(--warn)']}[SYNC.state]||['',''];return `<span class="sync" style="color:${m[1]}">● ${m[0]}</span>`}
+if(REMOTE){
+  window.addEventListener('online',()=>{if(DB.pending)push()});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(DB.pending){push();return}if(!$('#modal').classList.contains('on')&&Date.now()-SYNC.lastPull>30000)pull()});
+  setInterval(()=>{if(DB.pending&&!SYNC.busy)push()},45000);
+}
+
 const hh=id=>DB.households.find(h=>h.id===id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=s=>document.querySelector(s);
@@ -267,15 +338,15 @@ const ongoing=day=>DB.events.filter(e=>!e.yearly&&e.end&&e.start<day&&e.end>day&
 function lastVisit(hid){const v=DB.visits.filter(v=>v.hid===hid).map(v=>v.date).sort();return v[v.length-1]||null}
 
 /* ---------- 구글 연동 링크 ---------- */
-const mapDir=a=>`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(a)}`;
-const mapSearch=a=>`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a)}`;
+const mapDir=a=>`https:\/\/www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(a)}`;
+const mapSearch=a=>`https:\/\/www.google.com/maps/search/?api=1&query=${encodeURIComponent(a)}`;
 function gcalUrl(e){
   const h=hh(e.hid)||{};let s,en;
   if(e.yearly){const y=pd(TODAY()).getFullYear();let d=yearlyDate(e.md,y);if(d<TODAY())d=yearlyDate(e.md,y+1);s=d;en=addDays(d,1)}
   else{s=e.start;en=addDays(e.end||e.start,1)}
   const p=new URLSearchParams({action:'TEMPLATE',text:`[심방] ${h.name?shortName(h.name)+' · ':''}${e.title}`,dates:`${s.replace(/-/g,'')}/${en.replace(/-/g,'')}`,details:'심방 노트에서 넣은 일정',location:h.address||''});
   if(e.yearly)p.set('recur','RRULE:FREQ=YEARLY');
-  return 'https://calendar.google.com/calendar/render?'+p.toString();
+  return 'https:\/\/calendar.google.com/calendar/render?'+p.toString();
 }
 const shortName=n=>n.replace(/\s*가정\s*$/,'').split('·')[0].trim();
 
@@ -294,7 +365,7 @@ function occHTML(o,opt={}){
     <div class="row" style="flex-direction:column;align-items:stretch">
       ${opt.inBrief?'':`<button class="btn sm" data-open="${h.id}">브리핑</button>`}
       ${opt.gcal?`<a class="btn sm" target="_blank" rel="noopener" href="${esc(gcalUrl(e))}">캘린더</a>`:''}
-      ${opt.del&&!e.virtual?`<button class="btn sm danger" data-delev="${e.id}">삭제</button>`:''}
+      ${opt.del&&!e.virtual?`<button class="btn sm" data-editev="${e.id}">수정</button><button class="btn sm danger" data-delev="${e.id}">삭제</button>`:''}
     </div></div>`;
 }
 function askHTML(v,withName=true){
@@ -311,11 +382,15 @@ function viewHome(){
   const soon=occurrences(addDays(t,1),addDays(t,14));
   const asks=DB.visits.filter(v=>v.ask&&!v.askDone&&hh(v.hid)).sort((a,b)=>a.date<b.date?1:-1);
   const stale=DB.households.map(h=>({h,lv:lastVisit(h.id)})).filter(x=>!x.lv||diff(x.lv,t)>=STALE_DAYS).sort((a,b)=>(a.lv||'')<(b.lv||'')?-1:1).slice(0,6);
-  let html='';
+  let html=installBanner();
   if(DB.sample)html+=`<div class="banner info"><span>지금 보이는 교인·일정은 <b>예시</b>입니다. 사용법을 보신 뒤 지우고 시작하세요.</span><button class="btn sm" data-act="clearSample">예시 지우기</button></div>`;
   const lb=DB.lastBackup;const hasData=DB.households.length&&!DB.sample;
-  if(!DB.households.length)html+=`<div class="banner info"><span>교인 정보 엑셀 파일을 불러오면 바로 시작합니다. 파일은 이 기기 안에서만 읽고 어디에도 올리지 않습니다.</span><button class="btn sm acc" data-act="xlsxIn">엑셀 불러오기</button></div>`;
-  if(hasData&&DB.changed&&(!lb||diff(lb,t)>=7))html+=`<div class="banner"><span>앱에서 적은 내용이 엑셀 원본에 아직 없습니다${lb?` (마지막 엑셀 저장 ${diff(lb,t)}일 전)`:''}.</span><button class="btn sm" data-act="xlsxOut">엑셀로 저장</button></div>`;
+  if(REMOTE){
+    if(SYNC.state==='offline')html+=`<div class="banner"><span>인터넷 연결이 안 돼 ${DB.pending?'방금 적은 내용을 이 기기에 임시 보관 중입니다. 연결되면 자동으로 시트에 올립니다.':'마지막으로 받은 내용을 보여 드리고 있습니다.'}${SYNC.err?`<br><small style="color:var(--sub)">이유: ${esc(SYNC.err)}</small>`:''}</span><button class="btn sm" data-act="pull">다시 연결</button></div>`;
+    if(!DB.households.length&&SYNC.state!=='loading')html+=`<div class="banner info"><span>아직 등록된 가정이 없습니다. 여기서 등록하시거나 구글 시트의 "가정" 시트에 적으세요.</span><button class="btn sm acc" data-act="newHH">가정 등록</button></div>`;
+  }
+  if(!REMOTE&&!DB.households.length)html+=`<div class="banner info"><span>교인 정보 엑셀 파일을 불러오면 바로 시작합니다. 파일은 이 기기 안에서만 읽고 어디에도 올리지 않습니다.</span><button class="btn sm acc" data-act="xlsxIn">엑셀 불러오기</button></div>`;
+  if(!REMOTE&&hasData&&DB.changed&&(!lb||diff(lb,t)>=7))html+=`<div class="banner"><span>앱에서 적은 내용이 엑셀 원본에 아직 없습니다${lb?` (마지막 엑셀 저장 ${diff(lb,t)}일 전)`:''}.</span><button class="btn sm" data-act="xlsxOut">엑셀로 저장</button></div>`;
   html+=`<h2 class="sec">오늘 챙길 일 <small>${todayList.length}건</small></h2>`;
   html+=todayList.length?`<div class="list">${todayList.map(o=>occHTML(o,{gcal:false})).join('')}</div>`:`<div class="empty">오늘은 등록된 교인 가정 일정이 없습니다.</div>`;
   html+=`<h2 class="sec">다가오는 2주 <small>${soon.length}건</small></h2>`;
@@ -357,7 +432,7 @@ function viewHH(){
     .sort((a,b)=>a.name.localeCompare(b.name,'ko'));
   const next={};occurrences(t,addDays(t,365)).forEach(o=>{if(!next[o.e.hid])next[o.e.hid]=o});
   return `<div class="row" style="justify-content:space-between;margin-bottom:12px"><h2 class="sec" style="margin:0">교인 가정 <small>${DB.households.length}가정</small></h2><button class="btn pri" data-act="newHH">+ 가정 등록</button></div>
-    <input class="search" id="hhSearch" placeholder="이름, 가족, 주소, 속회로 찾기" value="${esc(hhQuery)}">
+    <input class="search" id="hhSearch" aria-label="가정 찾기" placeholder="이름, 가족, 주소, 속회로 찾기" value="${esc(hhQuery)}">
     <div class="list">${list.map(h=>{const lv=lastVisit(h.id),n=next[h.id];return `<div class="hh" data-open="${h.id}"><div style="min-width:0">
       <div class="name">${esc(h.name)} ${h.group?`<span class="note">· ${esc(h.group)}</span>`:''}</div>
       <div class="sub">${lv?`마지막 심방 ${kshort(lv)} (${diff(lv,t)}일 전)`:'심방 기록 없음'}${n?` · 다음: ${kshort(n.date)} ${esc(n.e.title)}`:''}</div></div>
@@ -365,7 +440,26 @@ function viewHH(){
 }
 
 /* ---------- 화면: 보관·백업 ---------- */
+function viewSetRemote(){
+  const I=SYNC.info||{},S=I.settings||{mail:'smart',hour:6,cal:false};
+  return `<h2 class="sec" style="margin-top:0">구글 시트 원본</h2>
+  <div class="card"><p style="margin:0 0 10px">모든 기록은 <b>목사님 구글 계정의 비공개 시트</b>에 바로 저장됩니다. 휴대폰과 컴퓨터 어디서 열어도 같은 내용이 보이고, 이 화면은 목사님 계정으로 로그인해야만 열립니다.</p>
+    <div class="sec-actions">${I.url?`<a class="btn acc" target="_blank" rel="noopener" href="${esc(I.url)}">구글 시트 열기</a><a class="btn" target="_blank" rel="noopener" href="https:\/\/docs.google.com/spreadsheets/d/${esc(I.id)}/export?format=xlsx">엑셀로 내려받기</a>`:''}<button class="btn" data-act="pull">시트에서 다시 불러오기</button></div>
+    <p class="note" style="margin:10px 0 0">시트에서 직접 고치셨다면 "다시 불러오기"를 누르거나 앱을 다시 여세요. 시트의 열 이름은 바꾸지 마세요.</p></div>
+  <h2 class="sec">아침 알림</h2>
+  <div class="card">
+    <label class="f" for="sMail">아침 브리핑 메일 (${esc(I.email||'목사님 계정')}으로만 갑니다)</label>
+    <select class="in" id="sMail"><option value="smart" ${S.mail==='smart'?'selected':''}>오늘·내일 챙길 일이 있는 날만</option><option value="daily" ${S.mail==='daily'?'selected':''}>매일</option><option value="off" ${S.mail==='off'?'selected':''}>받지 않음</option></select>
+    <label class="f" for="sHour">받을 시각</label>
+    <select class="in" id="sHour">${[5,6,7,8,9].map(h=>`<option value="${h}" ${+S.hour===h?'selected':''}>오전 ${h}시 무렵</option>`).join('')}</select>
+    <label class="note row" style="margin-top:14px;align-items:flex-start;flex-wrap:nowrap"><input type="checkbox" id="sCal" style="width:24px;height:24px;flex:none" ${S.cal?'checked':''}><span>구글 캘린더에 "심방 노트" 캘린더를 따로 만들어 앞으로 60일 일정을 자동으로 넣습니다. 지금처럼 아침에 구글 캘린더를 보셔도 됩니다. (가정 이름·일정 내용·주소가 들어가고, 전화번호와 기도제목은 넣지 않습니다)</span></label>
+    <div class="sec-actions" style="margin-top:14px"><button class="btn pri" data-act="saveSettings">알림 설정 저장</button><button class="btn" data-act="testMail">시험 메일 보내기</button>${S.cal?'<button class="btn" data-act="syncCal">캘린더 지금 맞추기</button>':''}</div>
+    <p class="note" style="margin:10px 0 0">${I.trigger?`매일 오전 ${esc(I.trigger)}시 무렵 자동 실행 중`:'아직 자동 실행이 켜지지 않았습니다. "알림 설정 저장"을 누르세요.'}</p></div>
+  <h2 class="sec">이 기기에서 지우기</h2>
+  <div class="card"><p class="note" style="margin:0 0 10px">이 기기에 임시로 남은 사본만 지웁니다. 구글 시트 원본은 그대로입니다.</p><button class="btn danger" data-act="clearCache">이 기기 사본 지우기</button></div>`;
+}
 function viewSet(){
+  if(REMOTE)return viewSetRemote();
   const lb=DB.lastBackup,li=DB.lastImport;
   return `<h2 class="sec" style="margin-top:0">교인 정보 엑셀 (원본)</h2>
   <div class="card"><p style="margin:0 0 8px">교인 이름·주소·전화·가족·기도제목·심방 기록의 <b>원본은 목사님 컴퓨터의 엑셀 파일</b>입니다. 이 화면(앱)은 그 파일을 읽어서 보여 주기만 하고, 파일 내용을 인터넷 어디에도 보내지 않습니다.</p>
@@ -383,6 +477,7 @@ function viewSet(){
 /* ---------- 렌더 ---------- */
 let VIEW='home';
 function render(){
+  const ss=$('#syncSlot');if(ss)ss.innerHTML=syncHTML();
   $('#todayBig').textContent=kdate(TODAY());
   document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.nav===VIEW));
   $('#main').innerHTML=VIEW==='home'?viewHome():VIEW==='cal'?viewCal():VIEW==='hh'?viewHH():viewSet();
@@ -408,7 +503,7 @@ function openHousehold(hid){
     <div class="note">${[h.group,lastVisit(hid)?'마지막 심방 '+kdate(lastVisit(hid)):'심방 기록 없음'].filter(Boolean).map(esc).join(' · ')}</div>
     <div class="row" style="margin:14px 0">
       ${h.address?`<a class="btn acc" target="_blank" rel="noopener" href="${esc(mapDir(h.address))}">길찾기</a><a class="btn" target="_blank" rel="noopener" href="${esc(mapSearch(h.address))}">지도</a>`:''}
-      ${h.phone?`<a class="btn" href="tel:${esc(h.phone.replace(/[^\d+]/g,''))}">전화</a><a class="btn" href="sms:${esc(h.phone.replace(/[^\d+]/g,''))}">문자</a>`:''}
+      ${h.phone?`<a class="btn" target="_top" href="tel:${esc(h.phone.replace(/[^\d+]/g,''))}">전화</a><a class="btn" target="_top" href="sms:${esc(h.phone.replace(/[^\d+]/g,''))}">문자</a>`:''}
       <button class="btn pri" data-act="visit" data-hid="${hid}">+ 심방 기록</button>
       <button class="btn" data-act="addEv" data-hid="${hid}">+ 일정</button>
       <button class="btn ghost" data-act="editHH" data-hid="${hid}">정보 수정</button>
@@ -424,15 +519,15 @@ function openHousehold(hid){
       ${h.wedding?`<dt>결혼</dt><dd>${fmtMd(mdOf(h.wedding))}</dd>`:''}
       <dt>기도제목</dt><dd>${esc(h.prayer)||'-'}</dd><dt>메모</dt><dd>${esc(h.note)||'-'}</dd></dl></div>
     <h2 class="sec">심방 기록 <small>${visits.length}회</small></h2>
-    ${visits.map(v=>`<div class="visit"><div class="d">${kdate(v.date)} <button class="btn sm ghost danger" data-delv="${v.id}">삭제</button></div><div class="t">${esc(v.story)}</div>${v.prayer?`<div class="note">기도: ${esc(v.prayer)}</div>`:''}${v.ask?`<div class="note">물어볼 것: ${esc(v.ask)}${v.askDone?' (확인함)':''}</div>`:''}</div>`).join('')||'<div class="empty">아직 심방 기록이 없습니다.</div>'}
-    ${past.length?`<h2 class="sec">지난 일정</h2><div class="list">${past.slice(0,10).map(e=>`<div class="note">${kshort(e.start)}${e.end&&e.end!==e.start?' ~ '+kshort(e.end):''} · ${esc((TYPES[e.type]||TYPES.etc).label)} · ${esc(e.title)} <button class="btn sm ghost danger" data-delev="${e.id}">삭제</button></div>`).join('')}</div>`:''}`);
+    ${visits.map(v=>`<div class="visit"><div class="d row" style="justify-content:space-between">${kdate(v.date)}<span class="row"><button class="btn sm ghost" data-editv="${v.id}">수정</button><button class="btn sm ghost danger" data-delv="${v.id}">삭제</button></span></div><div class="t">${esc(v.story)}</div>${v.prayer?`<div class="note">기도: ${esc(v.prayer)}</div>`:''}${v.ask?`<div class="note">물어볼 것: ${esc(v.ask)}${v.askDone?' (확인함)':''}</div>`:''}</div>`).join('')||'<div class="empty">아직 심방 기록이 없습니다.</div>'}
+    ${past.length?`<h2 class="sec">지난 일정</h2><div class="list">${past.slice(0,10).map(e=>`<div class="note">${kshort(e.start)}${e.end&&e.end!==e.start?' ~ '+kshort(e.end):''} · ${esc((TYPES[e.type]||TYPES.etc).label)} · ${esc(e.title)} <button class="btn sm ghost" data-editev="${e.id}">수정</button><button class="btn sm ghost danger" data-delev="${e.id}">삭제</button></div>`).join('')}</div>`:''}`);
 }
 
 /* 일정 입력 줄 */
 function evRow(ev={}){
   const type=ev.type||'family';
-  return `<div class="evrow"><div class="top"><select name="type">${Object.entries(TYPES).map(([k,v])=>`<option value="${k}" ${k===type?'selected':''}>${v.label}</option>`).join('')}</select>
-    <input name="title" placeholder="예: 아들 민수 집에 옴" value="${esc(ev.title||'')}"></div>
+  return `<div class="evrow"><div class="top"><select name="type" aria-label="일정 종류">${Object.entries(TYPES).map(([k,v])=>`<option value="${k}" ${k===type?'selected':''}>${v.label}</option>`).join('')}</select>
+    <input name="title" aria-label="일정 내용" placeholder="예: 아들 민수 집에 옴" value="${esc(ev.title||'')}"></div>
     <div class="g"><label>날짜(시작)<input type="date" name="start" value="${esc(ev.start||'')}"></label><label>끝나는 날 (며칠 이어질 때)<input type="date" name="end" value="${esc(ev.end||'')}"></label></div>
     <div class="row" style="justify-content:space-between;margin-top:6px"><label class="note"><input type="checkbox" name="yearly" ${ev.yearly||TYPES[type].yearly?'checked':''}> 매년 반복</label><button type="button" class="btn sm ghost danger" data-rmrow>이 일정 빼기</button></div></div>`;
 }
@@ -461,7 +556,7 @@ function guessType(s){
   return 'etc';
 }
 /* "일주일 있다 간다", "3박 4일", "한 달" 같은 기간 표현 → 끝나는 날 계산 */
-function stayDays(s){let m;
+function stayDays(s){let m;s=s.replace(/(열흘|보름|일주일|\d+\s*(?:일|주일?|달|개월))\s*(?:후|뒤)/g,'');
   if((m=s.match(/(\d+)\s*박/)))return +m[1];
   if(/일주일|한\s*주|1\s*주/.test(s))return 7;
   if(/열흘/.test(s))return 10;
@@ -470,25 +565,45 @@ function stayDays(s){let m;
   if(/한\s*달|1\s*개월/.test(s))return 30;
   if((m=s.match(/(\d+)\s*일\s*(?:동안|간)/)))return +m[1];
   return 0}
-function detectDates(text){
-  const t=TODAY(),ty=pd(t).getFullYear(),found=[];
-  const RE=/(?:(\d{4})\s*년\s*)?(\d{1,2})\s*월\s*(\d{1,2})\s*일|(?<![\d\/])(\d{1,2})\s*\/\s*(\d{1,2})(?![\d\/])|((?:~|-|–|부터)\s*)(\d{1,2})\s*일/g;
+/* "내일", "다음 주 화요일", "다음 달 3일", "열흘 뒤" 같은 말 → 날짜 (기준: 심방한 날) */
+const WDK='월화수목금토일';
+function relDate(s,base){let m;const bd=pd(base),dow=(bd.getDay()+6)%7;
+  if(/글피/.test(s))return addDays(base,3);
+  if(/모레/.test(s))return addDays(base,2);
+  if(/내일/.test(s))return addDays(base,1);
+  if((m=s.match(/(이번|다음|다다음)\s*주\s*([월화수목금토일])요일/))){const off={이번:0,다음:7,다다음:14}[m[1]];return addDays(base,-dow+off+WDK.indexOf(m[2]))}
+  if(/열흘\s*(?:후|뒤|있다가)/.test(s))return addDays(base,10);
+  if(/보름\s*(?:후|뒤|있다가)/.test(s))return addDays(base,15);
+  if(/일주일\s*(?:후|뒤|있다가)/.test(s))return addDays(base,7);
+  if((m=s.match(/(이번|다음)\s*달\s*(\d{1,2})\s*일/))){const d=new Date(bd.getFullYear(),bd.getMonth()+(m[1]==='다음'?1:0),+m[2]);return ymd(d)}
+  if((m=s.match(/(\d+|한|두|세|열|보름)\s*(일|주일?|달|개월)\s*(?:후|뒤|있다가)/))){const k={한:1,두:2,세:3,열:10,보름:15}[m[1]]??+m[1];
+    if(m[1]==='보름')return addDays(base,15);if(m[2]==='일')return addDays(base,k);if(m[2].startsWith('주'))return addDays(base,k*7);const d=new Date(bd.getFullYear(),bd.getMonth()+k,bd.getDate());return ymd(d)}
+  if((m=s.match(/(?:^|[^이다음])\s*([월화수목금토일])요일/))){let n=(WDK.indexOf(m[1])-dow+7)%7;if(n===0)n=7;return addDays(base,n)}
+  if(/오늘/.test(s))return base;
+  return '';
+}
+function detectDates(text,base){
+  const t=base||TODAY(),ty=pd(t).getFullYear(),found=[];
+  // 옛 아이폰(iOS 16.3 이하)에서도 돌아가도록 뒤돌아보기(lookbehind) 문법을 쓰지 않음
+  const RE=/(?:(\d{4})\s*년\s*)?(\d{1,2})\s*월\s*(\d{1,2})\s*일|(^|[^\d\/])(\d{1,2})\s*\/\s*(\d{1,2})(?![\d\/])|((?:~|-|–|부터)\s*)(\d{1,2})\s*일/g;
   text.split(/[\n.!?。]+/).map(s=>s.trim()).filter(Boolean).forEach(sent=>{
     const toks=[];let m,lastM=null;RE.lastIndex=0;
     while((m=RE.exec(sent))){let y=null,mo,d;
-      if(m[2]){y=m[1]?+m[1]:null;mo=+m[2];d=+m[3]}else if(m[4]){mo=+m[4];d=+m[5]}else{if(!lastM)continue;mo=lastM;d=+m[7]}
+      if(m[2]){y=m[1]?+m[1]:null;mo=+m[2];d=+m[3]}else if(m[5]){mo=+m[5];d=+m[6]}else{if(!lastM)continue;mo=lastM;d=+m[8]}
       if(mo<1||mo>12||d<1||d>31)continue;lastM=mo;
-      toks.push({y,mo,d,i:m.index+(m[6]?m[6].length:0),j:m.index+m[0].length})}
+      toks.push({y,mo,d,i:m.index+(m[4]?m[4].length:0)+(m[7]?m[7].length:0),j:m.index+m[0].length})}
     const toDate=(k,after)=>{let y=k.y||ty;let s=`${y}-${pad(k.mo)}-${pad(k.d)}`;
       if(!k.y){if(after){while(s<after){y++;s=`${y}-${pad(k.mo)}-${pad(k.d)}`}}else if(diff(s,t)>60){y++;s=`${y}-${pad(k.mo)}-${pad(k.d)}`}}return s};
     const title=sent.length>46?sent.slice(0,45)+'…':sent,type=guessType(sent);
+    const push=s=>{let end='';const n=stayDays(sent);if(n&&!TYPES[type].yearly)end=addDays(s,n);found.push({type,title,start:s,end,yearly:!!TYPES[type].yearly})};
+    if(!toks.length){const r=relDate(sent,t);if(r)push(r);return}
     for(let i=0;i<toks.length;i++){const a=toks[i],b=toks[i+1];
       if(b&&/^\s*(?:부터|에서)?\s*(?:~|-|–|부터|에서)?\s*$/.test(sent.slice(a.j,b.i))&&sent.slice(a.j,b.i).length<8){const s=toDate(a);found.push({type,title,start:s,end:toDate(b,s),yearly:!!TYPES[type].yearly});i++}
       else{const s=toDate(a);
         // "귀국은 O월 O일" 같은 문장: 직전 한국 방문 일정의 끝날로 붙이기
         const prev=found[found.length-1];
         if(prev&&!prev.end&&prev.type===type&&/귀국|돌아|퇴원|떠나|까지/.test(sent)&&s>prev.start){prev.end=s}
-        else{let end='';const n=stayDays(sent);if(n&&!TYPES[type].yearly)end=addDays(s,n);found.push({type,title,start:s,end,yearly:!!TYPES[type].yearly})}}}
+        else push(s)}}
   });
   return found;
 }
@@ -498,19 +613,19 @@ function openVisit(hid){
   if(!DB.households.length){toast('먼저 교인 가정을 등록해 주세요');openHHForm();return}
   const opts=DB.households.slice().sort((a,b)=>a.name.localeCompare(b.name,'ko')).map(h=>`<option value="${h.id}" ${h.id===hid?'selected':''}>${esc(h.name)}</option>`).join('');
   openModal(`<button class="btn ghost x" data-close>닫기</button><h3>심방 기록</h3><div class="note">들은 이야기를 그대로 적고 "날짜 찾기"를 누르면 일정 칸이 자동으로 채워집니다.</div>
-    <label class="f">어느 가정</label><select class="in" id="vH">${hid?'':'<option value="">가정을 고르세요</option>'}${opts}</select>
-    <label class="f">심방한 날</label><input class="in" type="date" id="vD" value="${TODAY()}">
-    <label class="f">들은 이야기</label><textarea class="in" id="vS" placeholder="예: 아들 민수가 12월 20일에 와서 일주일 있다 간다. 권사님은 1월 5일부터 2월 10일까지 한국 방문."></textarea>
+    <label class="f" for="vH">어느 가정</label><select class="in" id="vH">${hid?'':'<option value="">가정을 고르세요</option>'}${opts}</select>
+    <label class="f" for="vD">심방한 날</label><input class="in" type="date" id="vD" value="${TODAY()}">
+    <label class="f" for="vS">들은 이야기</label><textarea class="in" id="vS" placeholder="예: 아들 민수가 12월 20일에 와서 일주일 있다 간다. 권사님은 1월 5일부터 2월 10일까지 한국 방문."></textarea>
     <div class="row" style="margin-top:8px"><button class="btn acc" type="button" id="vFind">이야기에서 날짜 찾기</button><button class="btn" type="button" id="vAdd">+ 일정 직접 넣기</button></div>
     <div class="found" id="vFound"></div><div id="vRows"></div>
-    <label class="f">기도제목 (가정 정보에도 반영)</label><input class="in" id="vP">
-    <label class="f">다음에 꼭 물어볼 것</label><input class="in" id="vA" placeholder="예: 수술 경과, 아들 왔을 때 인사">
+    <label class="f" for="vP">기도제목 (가정 정보에도 반영)</label><input class="in" id="vP">
+    <label class="f" for="vA">다음에 꼭 물어볼 것</label><input class="in" id="vA" placeholder="예: 수술 경과, 아들 왔을 때 인사">
     <div class="row" style="margin-top:18px;justify-content:flex-end"><button class="btn" data-close>취소</button><button class="btn pri" id="vSave">저장</button></div>`,s=>{
     const rows=s.querySelector('#vRows');bindEvRows(rows);
     const setP=()=>{const h=hh(s.querySelector('#vH').value);s.querySelector('#vP').value=h?.prayer||''};setP();s.querySelector('#vH').onchange=setP;
     s.querySelector('#vAdd').onclick=()=>rows.insertAdjacentHTML('beforeend',evRow());
-    s.querySelector('#vFind').onclick=()=>{const f=detectDates(s.querySelector('#vS').value);
-      s.querySelector('#vFound').textContent=f.length?`날짜 ${f.length}개를 찾았습니다. 종류와 제목을 확인해 주세요.`:'날짜를 찾지 못했습니다. "12월 20일", "1/5" 처럼 적어 주시거나 직접 넣어 주세요.';
+    s.querySelector('#vFind').onclick=()=>{const f=detectDates(s.querySelector('#vS').value,s.querySelector('#vD').value||TODAY());
+      s.querySelector('#vFound').textContent=f.length?`날짜 ${f.length}개를 찾았습니다. 종류와 제목을 확인해 주세요.`:'날짜를 찾지 못했습니다. "12월 20일", "1/5", "다음 주 화요일"처럼 적어 주시거나 직접 넣어 주세요.';
       f.forEach(x=>rows.insertAdjacentHTML('beforeend',evRow(x)))};
     s.querySelector('#vSave').onclick=()=>{const h=s.querySelector('#vH').value;if(!h){toast('가정을 골라 주세요');return}
       const v={id:uid(),hid:h,date:s.querySelector('#vD').value||TODAY(),story:s.querySelector('#vS').value.trim(),prayer:s.querySelector('#vP').value.trim(),ask:s.querySelector('#vA').value.trim(),askDone:false};
@@ -525,20 +640,40 @@ function openAddEvent(hid){
     bindEvRows(s.querySelector('#eRows'));
     s.querySelector('#eSave').onclick=()=>{const evs=readEvRows(s.querySelector('#eRows'),hid);if(!evs.length){toast('날짜를 넣어 주세요');return}DB.events.push(...evs);save();render();openHousehold(hid);toast('일정을 넣었습니다')}});
 }
+/* 일정·심방 기록 고치기 */
+function openEditEvent(id){
+  const ev=DB.events.find(x=>x.id===id);if(!ev)return;
+  openModal(`<button class="btn ghost x" data-close>닫기</button><h3>일정 고치기</h3><div class="note">${esc(hh(ev.hid)?.name||'')}</div><div id="eRows">${evRow(ev)}</div>
+    <div class="row" style="margin-top:16px;justify-content:flex-end"><button class="btn" data-close>취소</button><button class="btn pri" id="eSave">저장</button></div>`,s=>{
+    bindEvRows(s.querySelector('#eRows'));s.querySelector('[data-rmrow]')?.remove();
+    s.querySelector('#eSave').onclick=()=>{const r=readEvRows(s.querySelector('#eRows'),ev.hid,ev.src)[0];if(!r){toast('날짜를 넣어 주세요');return}
+      Object.assign(ev,{type:r.type,title:r.title,start:r.start,end:r.end,yearly:r.yearly});save();render();openHousehold(ev.hid);toast('고쳤습니다')}});
+}
+function openEditVisit(id){
+  const v=DB.visits.find(x=>x.id===id);if(!v)return;
+  openModal(`<button class="btn ghost x" data-close>닫기</button><h3>심방 기록 고치기</h3><div class="note">${esc(hh(v.hid)?.name||'')}</div>
+    <label class="f" for="xD">심방한 날</label><input class="in" type="date" id="xD" value="${esc(v.date)}">
+    <label class="f" for="xS">들은 이야기</label><textarea class="in" id="xS">${esc(v.story)}</textarea>
+    <label class="f" for="xP">기도제목</label><input class="in" id="xP" value="${esc(v.prayer)}">
+    <label class="f" for="xA">다음에 꼭 물어볼 것</label><input class="in" id="xA" value="${esc(v.ask)}">
+    <label class="note row" style="margin-top:10px"><input type="checkbox" id="xC" style="width:24px;height:24px" ${v.askDone?'checked':''}> 물어볼 것 확인함</label>
+    <div class="row" style="margin-top:18px;justify-content:flex-end"><button class="btn" data-close>취소</button><button class="btn pri" id="xSave">저장</button></div>`,s=>{
+    s.querySelector('#xSave').onclick=()=>{Object.assign(v,{date:s.querySelector('#xD').value||v.date,story:s.querySelector('#xS').value.trim(),prayer:s.querySelector('#xP').value.trim(),ask:s.querySelector('#xA').value.trim(),askDone:s.querySelector('#xC').checked});save();render();openHousehold(v.hid);toast('고쳤습니다')}});
+}
 /* 가정 등록·수정 */
-function mRow(m={}){return `<div class="mrow"><input name="mn" placeholder="이름" value="${esc(m.name||'')}"><input name="mr" placeholder="관계·직분" value="${esc(m.role||'')}"><input name="mb" placeholder="생일 1952-03-12" value="${esc(m.birthday||'')}"><button type="button" class="btn sm ghost danger" data-rmm>빼기</button></div>`}
+function mRow(m={}){return `<div class="mrow"><input name="mn" aria-label="가족 이름" placeholder="이름" value="${esc(m.name||'')}"><input name="mr" aria-label="관계·직분" placeholder="관계·직분" value="${esc(m.role||'')}"><input name="mb" aria-label="생일" placeholder="생일 1952-03-12" value="${esc(m.birthday||'')}"><button type="button" class="btn sm ghost danger" data-rmm>빼기</button></div>`}
 function openHHForm(hid){
   const h=hid?hh(hid):{name:'',group:'',phone:'',address:'',wedding:'',members:[{}],prayer:'',note:''};
   openModal(`<button class="btn ghost x" data-close>닫기</button><h3>${hid?'가정 정보 수정':'교인 가정 등록'}</h3>
-    <label class="f">가정 이름</label><input class="in" id="hN" placeholder="예: 김영호 장로 · 이순자 권사 가정" value="${esc(h.name)}">
-    <label class="f">속회·구역</label><input class="in" id="hG" value="${esc(h.group)}">
-    <label class="f">전화</label><input class="in" id="hP" type="tel" value="${esc(h.phone)}">
-    <label class="f">주소 (길찾기에 그대로 쓰입니다)</label><input class="in" id="hA" value="${esc(h.address)}">
+    <label class="f" for="hN">가정 이름</label><input class="in" id="hN" placeholder="예: 김영호 장로 · 이순자 권사 가정" value="${esc(h.name)}">
+    <label class="f" for="hG">속회·구역</label><input class="in" id="hG" value="${esc(h.group)}">
+    <label class="f" for="hP">전화</label><input class="in" id="hP" type="tel" value="${esc(h.phone)}">
+    <label class="f" for="hA">주소 (길찾기에 그대로 쓰입니다)</label><input class="in" id="hA" value="${esc(h.address)}">
     <label class="f">가족 (생일은 "1952-03-12" 또는 "03-12" — 매년 자동으로 알려 드립니다)</label><div id="hM">${(h.members?.length?h.members:[{}]).map(mRow).join('')}</div>
     <button class="btn sm" type="button" id="hMAdd" style="margin-top:8px">+ 가족 추가</button>
-    <label class="f">결혼기념일 (예: 1978-05-20)</label><input class="in" id="hW" value="${esc(h.wedding)}">
-    <label class="f">기도제목</label><input class="in" id="hPr" value="${esc(h.prayer)}">
-    <label class="f">메모 (방문 시 참고)</label><textarea class="in" id="hNo" style="min-height:64px">${esc(h.note)}</textarea>
+    <label class="f" for="hW">결혼기념일 (예: 1978-05-20)</label><input class="in" id="hW" value="${esc(h.wedding)}">
+    <label class="f" for="hPr">기도제목</label><input class="in" id="hPr" value="${esc(h.prayer)}">
+    <label class="f" for="hNo">메모 (방문 시 참고)</label><textarea class="in" id="hNo" style="min-height:64px">${esc(h.note)}</textarea>
     <div class="row" style="margin-top:18px;justify-content:space-between">${hid?'<button class="btn danger" id="hDel">이 가정 삭제</button>':'<span></span>'}<div class="row"><button class="btn" data-close>취소</button><button class="btn pri" id="hSave">저장</button></div></div>`,s=>{
     s.querySelector('#hMAdd').onclick=()=>s.querySelector('#hM').insertAdjacentHTML('beforeend',mRow());
     s.querySelector('#hM').onclick=e=>{if(e.target.matches('[data-rmm]'))e.target.closest('.mrow').remove()};
@@ -559,7 +694,7 @@ const stamp=()=>TODAY().replace(/-/g,'');
 function icsEsc(s){return String(s||'').replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n')}
 function buildICS(){
   const now=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');const y=pd(TODAY()).getFullYear();
-  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//SimbangNote//KO','CALSCALE:GREGORIAN','X-WR-CALNAME:심방 노트'];
+  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-\/\/SimbangNote\/\/KO','CALSCALE:GREGORIAN','X-WR-CALNAME:심방 노트'];
   allEvents().forEach(e=>{const h=hh(e.hid);if(!h)return;let s,en;
     if(e.yearly){if(!e.md)return;s=yearlyDate(e.md,y);en=addDays(s,1)}else{s=e.start;en=addDays(e.end||e.start,1)}
     L.push('BEGIN:VEVENT',`UID:${e.id}@simbang-note`,`DTSTAMP:${now}`,`DTSTART;VALUE=DATE:${s.replace(/-/g,'')}`,`DTEND;VALUE=DATE:${en.replace(/-/g,'')}`,
@@ -573,6 +708,13 @@ const ACT={
   clearSample(){if(!confirm('예시 교인과 일정을 모두 지우고 빈 상태로 시작할까요?'))return;DB={households:[],visits:[],events:[]};save();render();toast('예시를 지웠습니다. "교인 가정"에서 등록을 시작하세요')},
   reset(){if(!confirm('모든 기록을 지웁니다. 백업 파일이 없으면 되살릴 수 없습니다. 계속할까요?'))return;DB={households:[],visits:[],events:[]};save();render();toast('모두 지웠습니다')},
   xlsxIn(){$('#xlsxFile').click()},
+  hideInstall(){try{localStorage.setItem(KEY+'.installHint','off')}catch(e){}render()},
+  pull(){setSync('loading');pull().then(()=>toast('시트 내용을 다시 불러왔습니다'))},
+  async saveSettings(){const s={mail:$('#sMail').value,hour:+$('#sHour').value,cal:$('#sCal').checked};setSync('saving');
+    try{const r=await gs('saveSettings',s);SYNC.info={...SYNC.info,settings:r.settings,trigger:r.trigger};setSync('saved');render();toast(s.cal?'저장했습니다. 캘린더를 맞추는 데 1분쯤 걸립니다':'알림 설정을 저장했습니다')}catch(e){setSync('offline');alert('저장하지 못했습니다: '+(e.message||e))}},
+  async testMail(){toast('시험 메일을 보내는 중…');try{const r=await gs('sendBriefing',true);toast(r||'보냈습니다. 메일함을 확인하세요')}catch(e){alert('보내지 못했습니다: '+(e.message||e))}},
+  async syncCal(){toast('캘린더를 맞추는 중…');try{const r=await gs('syncCalendar');toast(r||'캘린더를 맞췄습니다')}catch(e){alert('캘린더를 맞추지 못했습니다: '+(e.message||e))}},
+  clearCache(){if(!confirm('이 기기에 남은 사본을 지울까요? 구글 시트 원본은 그대로입니다.'))return;localStorage.removeItem(KEY+'.remote');DB={households:[],visits:[],events:[]};render();pull()},
   async xlsxOut(){try{await exportXLSX();DB.lastBackup=TODAY();DB.changed=false;saveQuiet();render();toast('엑셀 파일을 받았습니다. 이 파일이 새 원본입니다')}catch(e){alert('엑셀 저장에 실패했습니다: '+e.message)}},
   backup(){DB.lastBackup=TODAY();save();download(`심방노트_백업_${stamp()}.json`,JSON.stringify(DB,null,1),'application/json');render();toast('백업 파일을 받았습니다')},
   import(){$('#importFile').click()},
@@ -595,17 +737,17 @@ const XH={
   심방기록:['가정이름','날짜','들은이야기','기도제목','다음에물어볼것','확인']
 };
 function loadXLSX(){if(window.XLSX)return Promise.resolve();return new Promise((res,rej)=>{const s=document.createElement('script');s.src='xlsx.full.min.js';s.onload=res;s.onerror=()=>rej(new Error('엑셀 도구 파일(xlsx.full.min.js)이 같은 폴더에 없습니다'));document.head.appendChild(s)})}
-const str=v=>v==null?'':String(v).trim();
+const str=v=>v==null?'':String(v).replace(/^\u200B/,'').trim();
 const rn=(r,i)=>r.__rowNum__!=null?r.__rowNum__+1:i+2;
 function normDate(v){
   if(v==null||v==='')return '';
-  if(typeof v==='number'){const p=XLSX.SSF.parse_date_code(v);return p?`${p.y}-${pad(p.m)}-${pad(p.d)}`:''}
+  if(typeof v==='number'){if(!window.XLSX)return '';const p=XLSX.SSF.parse_date_code(v);return p?`${p.y}-${pad(p.m)}-${pad(p.d)}`:''}
   const s=String(v).trim();let m;
   if((m=s.match(/^(\d{4})\s*[-./년]\s*(\d{1,2})\s*[-./월]\s*(\d{1,2})/)))return `${m[1]}-${pad(+m[2])}-${pad(+m[3])}`;
   if((m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/)))return `${m[3]}-${pad(+m[1])}-${pad(+m[2])}`;
   return '';
 }
-function normMd(v){ // 생일·결혼기념일: 연도 없이 "03-12"도 허용
+function normMd(v){
   if(v==null||v==='')return '';
   if(typeof v==='number')return normDate(v);
   const s=String(v).trim();const d=normDate(s);if(d)return d;const md=mdOf(s);return md?(md[2]?`${md[2]}-${pad(md[0])}-${pad(md[1])}`:`${pad(md[0])}-${pad(md[1])}`):s;
@@ -615,12 +757,16 @@ const yes=v=>/^(o|ㅇ|y|yes|v|✓|✔|true|1|매년|확인|확인함)$/i.test(st
 async function importXLSX(file){
   await loadXLSX();
   const wb=XLSX.read(await file.arrayBuffer(),{type:'array'});
-  const rows=n=>{const ws=wb.Sheets[n];return ws?XLSX.utils.sheet_to_json(ws,{defval:'',raw:true}):[]};
   if(!wb.Sheets['가정'])throw new Error('"가정" 시트가 없습니다. 심방노트 엑셀 양식인지 확인해 주세요.');
+  return parseSheets(n=>{const ws=wb.Sheets[n];return ws?XLSX.utils.sheet_to_json(ws,{defval:'',raw:true}):[]});
+}
+function hs(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return (h>>>0).toString(36)}
+function parseSheets(rows){
+  const seen={},sid=(p,parts)=>{let k=p+hs(parts.join('|'));seen[k]=(seen[k]||0)+1;return seen[k]>1?k+'_'+seen[k]:k};
   const warn=[],byName={},households=[],visits=[],events=[];
   rows('가정').forEach((r,i)=>{const name=str(r['가정이름']);if(!name)return;
     if(byName[name]){warn.push(`가정 시트 ${rn(r,i)}행: "${name}" 이름이 위와 겹쳐 빼었습니다`);return}
-    const h={id:uid(),name,group:str(r['속회·구역']),phone:str(r['전화']),address:str(r['주소']),wedding:normMd(r['결혼기념일']),prayer:str(r['기도제목']),note:str(r['메모']),members:[]};
+    const h={id:'h'+hs(name),name,group:str(r['속회·구역']),phone:str(r['전화']),address:str(r['주소']),wedding:normMd(r['결혼기념일']),prayer:str(r['기도제목']),note:str(r['메모']),members:[]};
     byName[name]=h;households.push(h)});
   const find=(sheet,i,r)=>{const n=str(r['가정이름']);const h=byName[n];if(!h)warn.push(`${sheet} 시트 ${rn(r,i)}행: "${n||'(빈칸)'}" 가정을 가정 시트에서 찾지 못해 빼었습니다`);return h};
   rows('가족').forEach((r,i)=>{if(!str(r['이름']))return;const h=find('가족',i,r);if(!h)return;
@@ -629,23 +775,28 @@ async function importXLSX(file){
   rows('일정').forEach((r,i)=>{if(!str(r['가정이름'])&&!str(r['내용']))return;const h=find('일정',i,r);if(!h)return;
     const start=normDate(r['시작일']);if(!start){warn.push(`일정 시트 ${rn(r,i)}행: 시작일을 읽지 못해 빼었습니다`);return}
     let end=normDate(r['끝나는날']);if(end&&end<start)end='';const type=typeKey(r['종류']);
-    events.push({id:uid(),hid:h.id,type,title:str(r['내용'])||TYPES[type].label,start,end,yearly:yes(r['매년'])||!!TYPES[type].yearly})});
+    events.push({id:sid('e',[h.name,type,str(r['내용']),start,end]),hid:h.id,type,title:str(r['내용'])||TYPES[type].label,start,end,yearly:yes(r['매년'])||!!TYPES[type].yearly})});
   rows('심방기록').forEach((r,i)=>{if(!str(r['가정이름']))return;const h=find('심방기록',i,r);if(!h)return;
     const date=normDate(r['날짜']);if(!date){warn.push(`심방기록 시트 ${rn(r,i)}행: 날짜를 읽지 못해 빼었습니다`);return}
-    visits.push({id:uid(),hid:h.id,date,story:str(r['들은이야기']),prayer:str(r['기도제목']),ask:str(r['다음에물어볼것']),askDone:yes(r['확인'])})});
+    visits.push({id:sid('v',[h.name,date,str(r['들은이야기'])]),hid:h.id,date,story:str(r['들은이야기']),prayer:str(r['기도제목']),ask:str(r['다음에물어볼것']),askDone:yes(r['확인'])})});
   return {data:{households,visits,events},warn};
+}
+function toRows(){
+  const name=id=>hh(id)?.name||'',H=DB.sample?[]:DB.households,ids=new Set(H.map(h=>h.id));
+  return {
+    가정:H.map(h=>[h.name,h.group||'',h.phone||'',h.address||'',h.wedding||'',h.prayer||'',h.note||'']),
+    가족:H.flatMap(h=>(h.members||[]).map(m=>[h.name,m.name,m.role||'',m.birthday||''])),
+    일정:DB.events.filter(e=>ids.has(e.hid)).sort((a,b)=>a.start<b.start?-1:1).map(e=>[name(e.hid),(TYPES[e.type]||TYPES.etc).label,e.title,e.start,e.end||'',e.yearly?'O':'']),
+    심방기록:DB.visits.filter(v=>ids.has(v.hid)).sort((a,b)=>a.date<b.date?-1:1).map(v=>[name(v.hid),v.date,v.story||'',v.prayer||'',v.ask||'',v.askDone?'O':''])
+  };
 }
 async function exportXLSX(){
   await loadXLSX();
-  const wb=XLSX.utils.book_new(),name=id=>hh(id)?.name||'';
+  const wb=XLSX.utils.book_new(),R=toRows();
   const sheet=(title,rows,widths)=>{const ws=XLSX.utils.aoa_to_sheet([XH[title],...rows]);ws['!cols']=widths.map(w=>({wch:w}));ws['!autofilter']={ref:XLSX.utils.encode_range({s:{r:0,c:0},e:{r:Math.max(rows.length,1),c:XH[title].length-1}})};XLSX.utils.book_append_sheet(wb,ws,title)};
   const guide=[['심방 노트 · 교인 정보 원본'],[`저장한 날: ${TODAY()}`],[''],['이 파일에는 교인 개인정보가 들어 있습니다. GitHub·카톡·메일로 올리거나 보내지 마세요.'],['가족·일정·심방기록 시트의 "가정이름"은 가정 시트의 이름과 띄어쓰기까지 같아야 합니다.'],['날짜는 2026-12-20 처럼, 생일은 1952-03-12 또는 03-12 처럼 적습니다.'],['종류: '+Object.values(TYPES).map(t=>t.label).join(', ')],['매년·확인 칸에는 O 를 적습니다.']];
   const g=XLSX.utils.aoa_to_sheet(guide);g['!cols']=[{wch:90}];XLSX.utils.book_append_sheet(wb,g,'사용법');
-  const H=DB.sample?[]:DB.households;const ids=new Set(H.map(h=>h.id));
-  sheet('가정',H.map(h=>[h.name,h.group,h.phone,h.address,h.wedding,h.prayer,h.note]),[28,10,16,40,14,30,30]);
-  sheet('가족',H.flatMap(h=>(h.members||[]).map(m=>[h.name,m.name,m.role,m.birthday])),[28,12,16,14]);
-  sheet('일정',DB.events.filter(e=>ids.has(e.hid)).sort((a,b)=>a.start<b.start?-1:1).map(e=>[name(e.hid),(TYPES[e.type]||TYPES.etc).label,e.title,e.start,e.end||'',e.yearly?'O':'']),[28,12,40,12,12,6]);
-  sheet('심방기록',DB.visits.filter(v=>ids.has(v.hid)).sort((a,b)=>a.date<b.date?-1:1).map(v=>[name(v.hid),v.date,v.story,v.prayer,v.ask,v.askDone?'O':'']),[28,12,60,30,30,6]);
+  sheet('가정',R.가정,[28,10,16,40,14,30,30]);sheet('가족',R.가족,[28,12,16,14]);sheet('일정',R.일정,[28,12,40,12,12,6]);sheet('심방기록',R.심방기록,[28,12,60,30,30,6]);
   XLSX.writeFile(wb,`심방노트_교인정보_${stamp()}.xlsx`);
 }
 $('#xlsxFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
@@ -664,6 +815,8 @@ document.addEventListener('click',e=>{
   const nav=t.closest('[data-nav]');if(nav){VIEW=nav.dataset.nav;render();window.scrollTo(0,0);return}
   if(t.closest('[data-close]')){closeModal();return}
   const act=t.closest('[data-act]');if(act){ACT[act.dataset.act]?.(act);return}
+  const ee=t.closest('[data-editev]');if(ee){openEditEvent(ee.dataset.editev);return}
+  const ev2=t.closest('[data-editv]');if(ev2){openEditVisit(ev2.dataset.editv);return}
   const de=t.closest('[data-delev]');if(de){const ev=DB.events.find(x=>x.id===de.dataset.delev);if(ev&&confirm(`"${ev.title}" 일정을 지울까요?`)){DB.events=DB.events.filter(x=>x!==ev);save();render();if($('#modal').classList.contains('on'))openHousehold(ev.hid)}return}
   const dv=t.closest('[data-delv]');if(dv){const v=DB.visits.find(x=>x.id===dv.dataset.delv);if(v&&confirm(`${kdate(v.date)} 심방 기록을 지울까요?`)){DB.visits=DB.visits.filter(x=>x!==v);save();render();openHousehold(v.hid)}return}
   const cal=t.closest('[data-cal]');if(cal){const n=+cal.dataset.cal;if(!n){calMonth=TODAY().slice(0,7);calSel=TODAY()}else{const [y,m]=calMonth.split('-').map(Number);const d=new Date(y,m-1+n,1);calMonth=ymd(d).slice(0,7);calSel=ymd(d)}render();return}
@@ -676,7 +829,18 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 /* 자정이 지나면 날짜 갱신 */
 let lastDay=TODAY();setInterval(()=>{if(TODAY()!==lastDay){lastDay=TODAY();render()}},60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&TODAY()!==lastDay){lastDay=TODAY();render()}});
+/* ---------- 홈 화면 설치·오프라인 (혼자 쓰는 모드) ---------- */
+const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent),STANDALONE=window.navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+function installBanner(){
+  let off=false;try{off=localStorage.getItem(KEY+'.installHint')==='off'}catch(e){}
+  if(STANDALONE||off)return '';
+  if(IOS)return `<div class="banner info"><span><b>홈 화면에 추가해 두세요.</b> 아이폰은 사파리에서만 쓰면 오래 안 열었을 때 기록이 지워질 수 있습니다. 아래 공유 버튼(네모에 화살표) → "홈 화면에 추가".</span><button class="btn sm" data-act="hideInstall">알겠습니다</button></div>`;
+  return '';
+}
+if(!REMOTE&&'serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 render();
+if(REMOTE)pull();
 </script>
 </body>
 </html>
